@@ -8,6 +8,7 @@ const API_EPISODES_URL = 'https://rickandmortyapi.com/api/episode';
 export function PopupEpisodes({ episodes }) {
   const [series, setSeries] = useState([]);
   const [isFetching, setIsFetching] = useState(true);
+  const [isError, setIsError] = useState(false);
 
   useEffect(() => {
     if (!episodes?.length) {
@@ -15,6 +16,7 @@ export function PopupEpisodes({ episodes }) {
     }
 
     setIsFetching(true);
+    setIsError(false);
 
     const episodesIds = episodes.map((ep) => ep.match(/\d+$/)[0]);
 
@@ -26,7 +28,12 @@ export function PopupEpisodes({ episodes }) {
         } else {
           setSeries(data);
         }
-      });
+      })
+      .catch((e) => {
+        setIsError(true);
+        console.error(e);
+      })
+      .finally(setIsFetching(false));
   }, [episodes]);
 
   if (isFetching) {
@@ -38,16 +45,18 @@ export function PopupEpisodes({ episodes }) {
       <Text>Participated in episodes:</Text>
 
       <StyledPopupEpisodes _length={series.length}>
-        {series?.map(({ id, name, episode }) => (
-          <Episode key={id} _length={series.length}>
-            <EpisodeMarking>
-              {episode
-                .replace(/S0?(\d+)/, 'Season $1 - ')
-                .replace(/E0?(\d+)/, 'Ep. $1')}
-            </EpisodeMarking>
-            {name}
-          </Episode>
-        ))}
+        {isError
+          ? 'Ошибка загрузки данных'
+          : series?.map(({ id, name, episode }) => (
+              <Episode key={id} _length={series.length}>
+                <EpisodeMarking>
+                  {episode
+                    .replace(/S0?(\d+)/, 'Season $1 - ')
+                    .replace(/E0?(\d+)/, 'Ep. $1')}
+                </EpisodeMarking>
+                {name}
+              </Episode>
+            ))}
       </StyledPopupEpisodes>
     </PopupEpisodesContainer>
   );
