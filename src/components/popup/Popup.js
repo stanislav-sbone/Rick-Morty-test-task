@@ -2,6 +2,7 @@ import styled, { css } from 'styled-components';
 import { PopupEpisodes } from './PopupEpisodes';
 import { PopupHeader } from './PopupHeader';
 import { PopupInfo } from './PopupInfo';
+import { useEffect } from 'react';
 
 export function Popup({ settings: { visible, content = {} }, setSettings }) {
   const {
@@ -16,6 +17,37 @@ export function Popup({ settings: { visible, content = {} }, setSettings }) {
     episode: episodes
   } = content;
 
+  useEffect(() => {
+    const scrollBarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = visible ? 'hidden' : '';
+    document.body.style.paddingRight = visible ? `${scrollBarWidth}px` : '';
+
+    return () => {
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    };
+  }, [visible]);
+
+  useEffect(() => {
+    if (!visible) return;
+
+    const handleEsc = (event) => {
+      if (event.key === 'Escape') {
+        setSettings((prevState) => ({
+          ...prevState,
+          visible: false
+        }));
+      }
+    };
+
+    document.addEventListener('keydown', handleEsc);
+
+    return () => {
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [visible, setSettings]);
+
   function togglePopup(e) {
     if (e.currentTarget !== e.target) {
       return;
@@ -23,13 +55,13 @@ export function Popup({ settings: { visible, content = {} }, setSettings }) {
 
     setSettings((prevState) => ({
       ...prevState,
-      visible: !prevState.visible
+      visible: false
     }));
   }
 
   return (
-    <PopupContainer visible={visible}>
-      <StyledPopup>
+    <PopupContainer visible={visible} onClick={togglePopup}>
+      <StyledPopup onClick={(event) => event.stopPropagation()}>
         <CloseIcon onClick={togglePopup} />
 
         <PopupHeader
