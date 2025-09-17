@@ -13,10 +13,10 @@ export function ItemsGrid() {
   const { characters } = useData();
   const [popupSettings, setPopupSettings] = useState(defaultPopupSettings);
 
-  function cardOnClickHandler(props) {
+  function cardOnClickHandler(character) {
     setPopupSettings({
       visible: true,
-      content: { ...props }
+      content: { ...character }
     });
   }
 
@@ -26,11 +26,11 @@ export function ItemsGrid() {
 
   return (
     <Container>
-      {characters.map((props, index) => (
+      {characters.map((character) => (
         <Card
-          key={index}
-          onClickHandler={() => cardOnClickHandler(props)}
-          {...props}
+          key={character.id}
+          onClickHandler={() => cardOnClickHandler(character)}
+          {...character}
         />
       ))}
 
