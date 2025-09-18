@@ -135,6 +135,14 @@ const FilterContainer = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
+
+  @media (max-width: 950px) {
+    gap: 15px;
+  }
+
+  @media (max-width: 530px) {
+    grid-template-columns: repeat(1, 1fr);
+  }
 `;
 
 const Input = styled.input`
@@ -145,7 +153,6 @@ const Input = styled.input`
 const StyledInput = styled(Input)`
   padding: 0 10px;
   width: 180px;
-  max-width: 180px;
   height: 40px;
   max-height: 40px;
   border: 1px solid #83bf46;
@@ -164,11 +171,24 @@ const StyledInput = styled(Input)`
   ::placeholder {
     color: #b3b3b3;
   }
+
+  @media (max-width: 950px) {
+    width: 150px;
+  }
+
+  @media (max-width: 530px) {
+    width: 240px;
+  }
 `;
 
 const ButtonContainer = styled.div`
   display: flex;
   justify-content: space-between;
+
+  @media (max-width: 530px) {
+    flex-direction: column;
+    gap: 15px;
+  }
 `;
 
 const Button = styled.button`
@@ -177,10 +197,17 @@ const Button = styled.button`
   border: none;
   cursor: pointer;
   border-radius: 8px;
-  padding: 12px 20.5px;
   width: 85px;
   height: 40px;
   font-size: 16px;
+
+  @media (max-width: 950px) {
+    width: 70px;
+  }
+
+  @media (max-width: 530px) {
+    width: 240px;
+  }
 `;
 
 const ApplyButton = styled(Button)`

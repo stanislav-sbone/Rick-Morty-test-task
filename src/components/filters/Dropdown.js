@@ -71,7 +71,6 @@ const DropdownLabel = styled.div`
   justify-content: space-between;
   padding: 0 10px;
   width: 180px;
-  max-width: 180px;
   height: 40px;
   max-height: 40px;
   border: 1px solid #83bf46;
@@ -85,6 +84,14 @@ const DropdownLabel = styled.div`
   :hover,
   :active {
     background-color: #334466;
+  }
+
+  @media (max-width: 950px) {
+    width: 150px;
+  }
+
+  @media (max-width: 530px) {
+    width: 240px;
   }
 `;
 
@@ -130,6 +137,14 @@ const Options = styled.ul`
   opacity: ${({ isOpen }) => (isOpen ? '1' : '0')};
   transform: scaleY(${({ isOpen }) => (isOpen ? '1' : '0')});
   pointer-events: ${({ isOpen }) => (isOpen ? 'auto' : 'none')};
+
+  @media (max-width: 950px) {
+    width: 150px;
+  }
+
+  @media (max-width: 530px) {
+    width: 240px;
+  }
 `;
 
 const Option = styled.li`

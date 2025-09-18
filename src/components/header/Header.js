@@ -17,4 +17,13 @@ const HeaderContainer = styled.div`
   justify-content: center;
   align-items: center;
   gap: 100px;
+
+  @media (min-width: 1520px) {
+    gap: 355px;
+  }
+
+  @media (max-width: 950px) {
+    flex-direction: column;
+    gap: 30px;
+  }
 `;
