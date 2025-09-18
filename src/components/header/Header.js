@@ -1,10 +1,12 @@
 import styled from 'styled-components';
 import { Logo } from './Logo';
+import { Filters } from '../filters';
 
 export function Header() {
   return (
     <HeaderContainer>
       <Logo />
+      <Filters />
     </HeaderContainer>
   );
 }
@@ -14,4 +16,5 @@ const HeaderContainer = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 100px;
 `;

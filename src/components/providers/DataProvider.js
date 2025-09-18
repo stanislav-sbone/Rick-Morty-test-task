@@ -18,23 +18,48 @@ export function DataProvider({ children }) {
   const [info, setInfo] = useState({});
   const [apiURL, setApiURL] = useState(API_URL);
 
-  const fetchData = useCallback(async (url) => {
-    setIsFetching(true);
-    setIsError(false);
+  const [status, setStatus] = useState('');
+  const [gender, setGender] = useState('');
+  const [species, setSpecies] = useState('');
+  const [name, setName] = useState('');
+  const [type, setType] = useState('');
 
-    axios
-      .get(url)
-      .then(({ data }) => {
-        setIsFetching(false);
-        setCharacters(data.results);
-        setInfo(data.info);
-      })
-      .catch((e) => {
-        setIsFetching(false);
-        setIsError(true);
-        console.error(e);
-      });
-  }, []);
+  const buildURL = useCallback(
+    (url) => {
+      const URLwithParams = new URL(url);
+      if (status) URLwithParams.searchParams.set('status', status);
+      if (gender) URLwithParams.searchParams.set('gender', gender);
+      if (species) URLwithParams.searchParams.set('species', species);
+      if (name) URLwithParams.searchParams.set('name', name);
+      if (type) URLwithParams.searchParams.set('type', type);
+
+      return URLwithParams;
+    },
+    [gender, species, status, name, type]
+  );
+
+  const fetchData = useCallback(
+    async (url) => {
+      setIsFetching(true);
+      setIsError(false);
+
+      const URLwithParams = buildURL(url);
+
+      axios
+        .get(URLwithParams)
+        .then(({ data }) => {
+          setIsFetching(false);
+          setCharacters(data.results);
+          setInfo(data.info);
+        })
+        .catch((e) => {
+          setIsFetching(false);
+          setIsError(true);
+          console.error(e);
+        });
+    },
+    [buildURL]
+  );
 
   useEffect(() => {
     fetchData(apiURL);
@@ -50,7 +75,12 @@ export function DataProvider({ children }) {
       fetchData,
       isFetching,
       isError,
-      info
+      info,
+      setStatus,
+      setGender,
+      setSpecies,
+      setName,
+      setType
     }),
     [activePage, apiURL, characters, isFetching, isError, info, fetchData]
   );
