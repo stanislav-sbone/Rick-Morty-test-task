@@ -3,7 +3,7 @@ import { useData } from '../providers';
 import { Dropdown } from './Dropdown';
 import styled from 'styled-components';
 
-export function Filters() {
+export function Filter() {
   const {
     setStatus,
     setGender,

@@ -1,12 +1,12 @@
 import styled from 'styled-components';
 import { Logo } from './Logo';
-import { Filters } from '../filters';
+import { Filter } from '../filter';
 
 export function Header() {
   return (
     <HeaderContainer>
       <Logo />
-      <Filters />
+      <Filter />
     </HeaderContainer>
   );
 }
