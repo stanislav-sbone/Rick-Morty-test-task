@@ -4,7 +4,16 @@ import { Dropdown } from './Dropdown';
 import styled from 'styled-components';
 
 export function Filters() {
-  const { setStatus, setGender, setSpecies, setName, setType } = useData();
+  const {
+    setStatus,
+    setGender,
+    setSpecies,
+    setName,
+    setType,
+    setActivePage,
+    apiURL,
+    setApiURL
+  } = useData();
 
   const [filters, setFilters] = useState({
     status: '',
@@ -28,6 +37,8 @@ export function Filters() {
     setSpecies(filters.species);
     setName(filters.name);
     setType(filters.type);
+    setActivePage(0);
+    setApiURL(`${apiURL}?page=1`);
   };
 
   const handleReset = () => {
@@ -44,6 +55,8 @@ export function Filters() {
     setSpecies('');
     setName('');
     setType('');
+    setActivePage(0);
+    setApiURL(`${apiURL}?page=1`);
   };
 
   return (
