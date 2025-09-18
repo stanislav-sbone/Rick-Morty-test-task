@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import styled from 'styled-components';
 import { Popup } from './popup';
 import { useData } from './providers';
@@ -13,12 +13,12 @@ export function ItemsGrid() {
   const { characters } = useData();
   const [popupSettings, setPopupSettings] = useState(defaultPopupSettings);
 
-  function cardOnClickHandler(character) {
+  const cardOnClickHandler = useCallback((character) => {
     setPopupSettings({
       visible: true,
       content: { ...character }
     });
-  }
+  }, []);
 
   if (!characters.length) {
     return null;
@@ -29,7 +29,8 @@ export function ItemsGrid() {
       {characters.map((character) => (
         <Card
           key={character.id}
-          onClickHandler={() => cardOnClickHandler(character)}
+          character={character}
+          onClickHandler={cardOnClickHandler}
           {...character}
         />
       ))}

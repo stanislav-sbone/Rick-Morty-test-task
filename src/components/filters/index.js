@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useData } from '../providers';
 import { Dropdown } from './Dropdown';
 import styled from 'styled-components';
@@ -23,15 +23,15 @@ export function Filters() {
     type: ''
   });
 
-  const handleChange = (e) => {
+  const handleChange = useCallback((e) => {
     const { name, value } = e.target;
     setFilters((prev) => ({
       ...prev,
       [name]: value
     }));
-  };
+  }, []);
 
-  const handleApply = () => {
+  const handleApply = useCallback(() => {
     setStatus(filters.status);
     setGender(filters.gender);
     setSpecies(filters.species);
@@ -39,9 +39,23 @@ export function Filters() {
     setType(filters.type);
     setActivePage(0);
     setApiURL(`${apiURL}?page=1`);
-  };
+  }, [
+    apiURL,
+    filters.gender,
+    filters.name,
+    filters.species,
+    filters.status,
+    filters.type,
+    setActivePage,
+    setApiURL,
+    setGender,
+    setName,
+    setSpecies,
+    setStatus,
+    setType
+  ]);
 
-  const handleReset = () => {
+  const handleReset = useCallback(() => {
     setFilters({
       status: '',
       gender: '',
@@ -57,7 +71,16 @@ export function Filters() {
     setType('');
     setActivePage(0);
     setApiURL(`${apiURL}?page=1`);
-  };
+  }, [
+    apiURL,
+    setActivePage,
+    setApiURL,
+    setGender,
+    setName,
+    setSpecies,
+    setStatus,
+    setType
+  ]);
 
   return (
     <FilterContainer>

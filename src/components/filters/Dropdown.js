@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { ReactComponent as CrossIcon } from '../../assets/cross-button.svg';
 import { ReactComponent as ChevronDown } from '../../assets/chevron_down.svg';
@@ -21,26 +21,43 @@ export function Dropdown({ label, name, value, options, onChange }) {
     };
   }, []);
 
-  const handleSelect = (val) => {
-    onChange({ target: { name, value: val } });
-    setOpen(false);
-  };
+  const handleSelect = useCallback(
+    (val) => {
+      onChange({ target: { name, value: val } });
+      setOpen(false);
+    },
+    [name, onChange]
+  );
+
+  const handleToggle = useCallback(() => setOpen((prev) => !prev), []);
+
+  const handleClear = useCallback(
+    (e) => {
+      e.stopPropagation();
+      handleSelect('');
+    },
+    [handleSelect]
+  );
+
+  const handleOptionClick = useCallback(
+    (e) => {
+      const target = e.target.closest('li[data-value]');
+      if (!target) return;
+      handleSelect(target.getAttribute('data-value'));
+    },
+    [handleSelect]
+  );
 
   return (
     <DropdownContainer ref={ref}>
       <DropdownLabel
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={handleToggle}
         isDefault={value === ''}
         isOpen={open}
       >
         <DropdownName>{value || label}</DropdownName>
         {value !== '' && !open ? (
-          <ClearButton
-            onClick={(e) => {
-              e.stopPropagation();
-              handleSelect('');
-            }}
-          />
+          <ClearButton onClick={handleClear} />
         ) : (
           <DropdownChevron isOpen={open} />
         )}
@@ -50,7 +67,8 @@ export function Dropdown({ label, name, value, options, onChange }) {
         {options.map((option) => (
           <Option
             key={option.value}
-            onClick={() => handleSelect(option.value)}
+            data-value={option.value}
+            onClick={handleOptionClick}
             selected={value === option.value}
           >
             {option.label}

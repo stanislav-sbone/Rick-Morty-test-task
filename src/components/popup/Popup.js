@@ -2,7 +2,7 @@ import styled, { css } from 'styled-components';
 import { PopupEpisodes } from './PopupEpisodes';
 import { PopupHeader } from './PopupHeader';
 import { PopupInfo } from './PopupInfo';
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 
 export function Popup({ settings: { visible, content = {} }, setSettings }) {
   const {
@@ -48,20 +48,25 @@ export function Popup({ settings: { visible, content = {} }, setSettings }) {
     };
   }, [visible, setSettings]);
 
-  function togglePopup(e) {
-    if (e.currentTarget !== e.target) {
-      return;
-    }
+  const togglePopup = useCallback(
+    (e) => {
+      if (e.currentTarget !== e.target) {
+        return;
+      }
 
-    setSettings((prevState) => ({
-      ...prevState,
-      visible: false
-    }));
-  }
+      setSettings((prevState) => ({
+        ...prevState,
+        visible: false
+      }));
+    },
+    [setSettings]
+  );
+
+  const stopPropagation = useCallback((event) => event.stopPropagation(), []);
 
   return (
     <PopupContainer visible={visible} onClick={togglePopup}>
-      <StyledPopup onClick={(event) => event.stopPropagation()}>
+      <StyledPopup onClick={stopPropagation}>
         <CloseIcon onClick={togglePopup} />
 
         <PopupHeader

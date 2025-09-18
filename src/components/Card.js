@@ -2,6 +2,7 @@ import styled from 'styled-components';
 import { ReactComponent as Male } from '../assets/genders/male.svg';
 import { ReactComponent as Female } from '../assets/genders/female.svg';
 import { ReactComponent as Genderless } from '../assets/genders/genderless.svg';
+import { useCallback } from 'react';
 
 // TODO: Refactor the Card component
 export function Card({
@@ -11,10 +12,15 @@ export function Card({
   type,
   gender,
   image,
+  character,
   onClickHandler
 }) {
+  const openPopup = useCallback(() => {
+    onClickHandler(character);
+  }, [character, onClickHandler]);
+
   return (
-    <StyledCard onClick={onClickHandler}>
+    <StyledCard onClick={openPopup}>
       <CardImg src={image} alt={name} />
 
       <CardInfo>
