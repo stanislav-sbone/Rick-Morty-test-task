@@ -46,19 +46,17 @@ export function Dropdown({ label, name, value, options, onChange }) {
         )}
       </DropdownLabel>
 
-      {open && (
-        <Options>
-          {options.map((option) => (
-            <Option
-              key={option.value}
-              onClick={() => handleSelect(option.value)}
-              selected={value === option.value}
-            >
-              {option.label}
-            </Option>
-          ))}
-        </Options>
-      )}
+      <Options isOpen={open}>
+        {options.map((option) => (
+          <Option
+            key={option.value}
+            onClick={() => handleSelect(option.value)}
+            selected={value === option.value}
+          >
+            {option.label}
+          </Option>
+        ))}
+      </Options>
     </DropdownContainer>
   );
 }
@@ -127,6 +125,11 @@ const Options = styled.ul`
   max-height: 160px;
   overflow-y: auto;
   scrollbar-width: thin;
+  transform-origin: top;
+  transition: all 0.2s;
+  opacity: ${({ isOpen }) => (isOpen ? '1' : '0')};
+  transform: scaleY(${({ isOpen }) => (isOpen ? '1' : '0')});
+  pointer-events: ${({ isOpen }) => (isOpen ? 'auto' : 'none')};
 `;
 
 const Option = styled.li`
